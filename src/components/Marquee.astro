@@ -1,0 +1,18 @@
+---
+const words = [
+  "Disciplina",
+  "Foco",
+  "Constancia",
+  "Éxito",
+  "Compromiso",
+  "Confianza",
+];
+// Duplicamos para loop continuo
+const items = [...words, ...words];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {items.map((w) => <span class="marquee__item">{w}</span>)}
+  </div>
+</div>

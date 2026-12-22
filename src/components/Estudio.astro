@@ -1,0 +1,37 @@
+---
+import { site } from "../config/site";
+import Monogram from "./Monogram.astro";
+---
+
+<section class="section section--estudio" id="estudio">
+  <div class="container grid-2">
+    <div class="estudio__panel" data-reveal>
+      <span class="estudio__panel-mono"><Monogram size={120} xl /></span>
+      <blockquote class="estudio__quote">
+        &ldquo;Cada caso merece atención personalizada, información clara y
+        honestidad en cada paso.&rdquo;
+      </blockquote>
+      <span class="estudio__panel-sign">{site.lawyer}</span>
+    </div>
+
+    <div class="estudio__text" data-reveal data-reveal-delay="120">
+      <p class="eyebrow">El estudio</p>
+      <h2 class="section__title">Un espacio pensado para escucharte.</h2>
+      <p>
+        Dirigido por la <strong>{site.lawyer}</strong>, el estudio combina rigor
+        jurídico con un trato humano. Creemos que cada caso merece atención
+        personalizada, información clara y honestidad en cada paso.
+      </p>
+      <p>
+        Te explicamos tus opciones sin tecnicismos innecesarios, para que tomes
+        decisiones con tranquilidad y confianza.
+      </p>
+      <ul class="checklist">
+        <li>Primera consulta para entender tu situación</li>
+        <li>Estrategia clara y presupuesto transparente</li>
+        <li>Seguimiento y comunicación permanente</li>
+      </ul>
+      <a href="#contacto" class="link-arrow">Conocé cómo trabajamos</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import { values } from "../config/site";
+---
+
+<section class="section section--valores" id="valores">
+  <div class="valores__bg" data-parallax="0.12" aria-hidden="true"></div>
+  <div class="valores__overlay" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="section__head section__head--light" data-reveal>
+      <p class="eyebrow eyebrow--gold">Nuestra forma de trabajar</p>
+      <h2 class="section__title">Cuatro pilares que nos definen</h2>
+    </div>
+
+    <div class="valores__grid">
+      {values.map((v, i) => (
+        <div class="valor" data-reveal data-reveal-delay={i * 90}>
+          <span class="valor__num">{v.num}</span>
+          <h3>{v.title}</h3>
+          <p>{v.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import { site, contact, whatsappHref, emailHref, mapEmbedUrl, mapsLink } from "../config/site";
+---
+
+<section class="section section--contacto" id="contacto">
+  <div class="container">
+    <div class="contacto__info" data-reveal>
+      <div class="section__head">
+        <p class="eyebrow">Contacto</p>
+        <h2 class="section__title">Hablemos de tu caso</h2>
+        <p class="contacto__lead">
+          Estamos para escucharte. Elegí el canal que prefieras.
+        </p>
+      </div>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-list__label">WhatsApp</span>
+          <a href={whatsappHref} target="_blank" rel="noopener">{contact.whatsappDisplay}</a>
+        </li>
+        <li>
+          <span class="contact-list__label">Instagram</span>
+          <a href={contact.instagramUrl} target="_blank" rel="noopener">@{contact.instagram}</a>
+        </li>
+        <li>
+          <span class="contact-list__label">Email</span>
+          <a href={emailHref}>{contact.email}</a>
+        </li>
+        <li>
+          <span class="contact-list__label">Ubicación</span>
+          <span>{site.location}</span>
+        </li>
+      </ul>
+
+      <div class="contacto__actions">
+        <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn--gold">
+          Escribir por WhatsApp
+        </a>
+        <a href="#agenda" class="btn btn--ghost btn--ghost-dark">Reservar consulta</a>
+      </div>
+    </div>
+
+    <div class="contacto__map" data-reveal>
+      <iframe
+        src={mapEmbedUrl}
+        title={`Ubicación de ${site.name} en el mapa`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+      <a href={mapsLink} target="_blank" rel="noopener" class="contacto__map-link">
+        Cómo llegar →
+      </a>
+    </div>
+  </div>
+</section>

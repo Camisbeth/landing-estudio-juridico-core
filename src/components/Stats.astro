@@ -1,0 +1,18 @@
+---
+import { stats } from "../config/site";
+---
+
+<section class="section section--stats">
+  <div class="container">
+    <div class="stats__grid">
+      {stats.map((s, i) => (
+        <div class="stat" data-reveal data-reveal-delay={i * 90}>
+          <div class="stat__num">
+            <span data-count={s.value} data-suffix={s.suffix}>0{s.suffix}</span>
+          </div>
+          <div class="stat__label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

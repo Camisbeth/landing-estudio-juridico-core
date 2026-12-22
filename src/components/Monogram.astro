@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number;
+  xl?: boolean;
+}
+const { size = 40, xl = false } = Astro.props;
+const cls = xl ? "mono-c mono-c--xl" : "mono-c";
+const vb = xl ? "0 0 120 120" : "0 0 64 64";
+---
+<svg viewBox={vb} width={size} height={size} role="img" aria-hidden="true">
+  {xl ? (
+    <>
+      <text x="30" y="86" class={`${cls} mono-c--back`}>C</text>
+      <text x="54" y="86" class={`${cls} mono-c--front`}>C</text>
+    </>
+  ) : (
+    <>
+      <text x="18" y="44" class={`${cls} mono-c--back`}>C</text>
+      <text x="30" y="44" class={`${cls} mono-c--front`}>C</text>
+    </>
+  )}
+</svg>

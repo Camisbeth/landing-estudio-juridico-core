@@ -1,0 +1,111 @@
+---
+import { areas, attention, whatsappHref } from "../config/site";
+---
+
+<section class="section section--areas" id="areas">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Áreas de práctica</p>
+      <h2 class="section__title">En qué podemos ayudarte</h2>
+      <p class="section__intro">
+        Elegí un área para ver el detalle. Y si tu caso es de otra materia,
+        también te acompañamos.
+      </p>
+    </div>
+
+    <div class="areas" data-reveal>
+      <div class="areas__tablist" role="tablist" aria-label="Áreas de práctica">
+        {areas.map((area, i) => (
+          <button
+            class="areas__tab"
+            role="tab"
+            id={`tab-${i}`}
+            aria-controls={`panel-${i}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            data-tab={i}
+          >
+            <span class="areas__tab-icon" aria-hidden="true" set:html={area.icon} />
+            <span class="areas__tab-title">{area.title}</span>
+            <span class="areas__tab-arrow" aria-hidden="true">→</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="areas__panels">
+        {areas.map((area, i) => (
+          <div
+            class="areas__panel"
+            id={`panel-${i}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${i}`}
+            data-panel={i}
+            hidden={i !== 0}
+          >
+            <span class="areas__panel-tag">Área</span>
+            <h3 class="areas__panel-title">{area.title}</h3>
+            <ul class="areas__chips">
+              {area.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="areas__cta" data-reveal>
+      <div>
+        <h3>¿Tu caso es de otra materia?</h3>
+        <p>
+          También nos abocamos a cualquier asunto que traigas. Contanos tu
+          situación y la analizamos sin compromiso.
+        </p>
+      </div>
+      <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn--gold">
+        Consultanos tu caso
+      </a>
+    </div>
+
+    <p class="areas__note" data-reveal>{attention}</p>
+  </div>
+</section>
+
+<script>
+  const groups = document.querySelectorAll<HTMLElement>(".areas");
+  groups.forEach((group) => {
+    const tabs = group.querySelectorAll<HTMLButtonElement>(".areas__tab");
+    const panels = group.querySelectorAll<HTMLElement>(".areas__panel");
+
+    const activate = (index: number) => {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute("aria-selected", String(selected));
+      });
+      panels.forEach((panel, i) => {
+        const show = i === index;
+        panel.hidden = !show;
+        if (show) {
+          panel.classList.remove("is-entering");
+          // reflow para reiniciar la animación
+          void panel.offsetWidth;
+          panel.classList.add("is-entering");
+        }
+      });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => activate(i));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = (i + 1) % tabs.length;
+          tabs[next].focus();
+          activate(next);
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = (i - 1 + tabs.length) % tabs.length;
+          tabs[prev].focus();
+          activate(prev);
+        }
+      });
+    });
+  });
+</script>

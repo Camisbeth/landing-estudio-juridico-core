@@ -1,0 +1,172 @@
+---
+import "../styles/global.css";
+import { site } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.name} — ${site.lawyer} | ${site.tagline}`,
+  description = site.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#14110d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/img/hero-bg.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Calendly -->
+    <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
+  </head>
+  <body>
+    <slot />
+
+    <!-- Calendly widget script -->
+    <script src="https://assets.calendly.com/assets/external/widget.js" async is:inline></script>
+
+    <script>
+      import Lenis from "lenis";
+
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      /* ---------- Smooth scroll premium (Lenis) ---------- */
+      if (!prefersReduced) {
+        const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Anchors internos con Lenis
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const id = a.getAttribute("href");
+            if (!id || id === "#") return;
+            const target = document.querySelector(id);
+            if (target) {
+              e.preventDefault();
+              lenis.scrollTo(target as HTMLElement, { offset: -70 });
+            }
+          });
+        });
+      }
+
+      /* ---------- Reveal on scroll (staggered) ---------- */
+      const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if ("IntersectionObserver" in window && !prefersReduced) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const delay = Number(el.dataset.revealDelay ?? 0);
+                el.style.transitionDelay = `${delay}ms`;
+                el.classList.add("is-visible");
+                io.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      /* ---------- Parallax sutil ---------- */
+      const parallaxEls = document.querySelectorAll<HTMLElement>("[data-parallax]");
+      if (!prefersReduced && parallaxEls.length) {
+        let ticking = false;
+        const update = () => {
+          parallaxEls.forEach((el) => {
+            const speed = Number(el.dataset.parallax ?? 0.15);
+            const rect = el.getBoundingClientRect();
+            const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -speed;
+            el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+          });
+          ticking = false;
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+          }
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        update();
+      }
+
+      /* ---------- Contadores animados ---------- */
+      const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+      if ("IntersectionObserver" in window && counters.length) {
+        const cio = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const target = Number(el.dataset.count ?? 0);
+              const suffix = el.dataset.suffix ?? "";
+              const dur = 1600;
+              const start = performance.now();
+              const tick = (now: number) => {
+                const p = Math.min((now - start) / dur, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * eased) + suffix;
+                if (p < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+              cio.unobserve(el);
+            });
+          },
+          { threshold: 0.6 },
+        );
+        counters.forEach((el) => cio.observe(el));
+      }
+
+      /* ---------- Header scrolled + menú móvil ---------- */
+      const header = document.querySelector(".site-header");
+      const navToggle = document.getElementById("navToggle");
+      const nav = document.getElementById("nav");
+      const onHeaderScroll = () =>
+        header?.classList.toggle("is-scrolled", window.scrollY > 40);
+      onHeaderScroll();
+      window.addEventListener("scroll", onHeaderScroll, { passive: true });
+
+      const closeNav = () => {
+        nav?.classList.remove("is-open");
+        navToggle?.classList.remove("is-open");
+        navToggle?.setAttribute("aria-expanded", "false");
+      };
+      navToggle?.addEventListener("click", () => {
+        const open = nav?.classList.toggle("is-open");
+        navToggle.classList.toggle("is-open", !!open);
+        navToggle.setAttribute("aria-expanded", String(!!open));
+      });
+      nav?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+      document.addEventListener("keydown", (e) => e.key === "Escape" && closeNav());
+    </script>
+  </body>
+</html>

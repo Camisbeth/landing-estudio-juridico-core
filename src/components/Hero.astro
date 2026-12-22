@@ -1,0 +1,32 @@
+---
+import { site, whatsappHref } from "../config/site";
+---
+
+<section class="hero">
+  <div class="hero__bg" data-parallax="0.18" aria-hidden="true"></div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <p class="hero__eyebrow" data-reveal>Asesoramiento legal </p>
+    <h1 class="hero__title" data-reveal data-reveal-delay="80">
+      Defendemos tus derechos<br />con <em>criterio</em> y cercanía.
+    </h1>
+    <p class="hero__lead" data-reveal data-reveal-delay="160">
+      {site.name} acompaña a personas y empresas con un trato directo, honesto
+      y profesional. Escuchamos tu caso y trazamos la mejor estrategia.
+    </p>
+    <div class="hero__actions" data-reveal data-reveal-delay="240">
+      <a href="#agenda" class="btn btn--gold">Reservar una consulta</a>
+      <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn--ghost">
+        Escribir por WhatsApp
+      </a>
+    </div>
+    <ul class="hero__values" aria-label="Valores del estudio" data-reveal data-reveal-delay="320">
+      <li>Disciplina</li><li>Foco</li><li>Constancia</li><li>Éxito</li>
+    </ul>
+  </div>
+
+  <a href="#estudio" class="hero__scroll" aria-label="Ir a la siguiente sección">
+    <span></span>
+  </a>
+</section>

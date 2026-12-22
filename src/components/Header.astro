@@ -1,0 +1,33 @@
+---
+import { site, navLinks } from "../config/site";
+import Monogram from "./Monogram.astro";
+---
+
+<header class="site-header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="brand" aria-label={`${site.name} - inicio`}>
+      <span class="brand__monogram"><Monogram size={40} /></span>
+      <span class="brand__text">
+        <span class="brand__name">{site.name}</span>
+        <span class="brand__sub">{site.lawyer}</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav__link">{link.label}</a>
+      ))}
+      <a href="#agenda" class="btn btn--gold nav__cta">Reservar consulta</a>
+    </nav>
+
+    <button
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="nav"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

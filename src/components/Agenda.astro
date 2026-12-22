@@ -1,0 +1,29 @@
+---
+import { contact, whatsappHref } from "../config/site";
+---
+
+<section class="section section--agenda" id="agenda">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Agendá tu consulta</p>
+      <h2 class="section__title">Reservá un horario online</h2>
+      <p class="section__intro">
+        Elegí el día y la hora que mejor te queden. Al confirmar recibirás un
+        correo con los detalles de la reunión.
+      </p>
+    </div>
+
+    <div
+      class="calendly-inline-widget"
+      data-url={contact.calendlyUrl}
+      style="min-width:320px;height:680px;"
+      data-reveal
+    >
+    </div>
+
+    <p class="agenda__fallback">
+      ¿Preferís coordinar por otro medio?
+      <a href={whatsappHref} target="_blank" rel="noopener">Escribinos por WhatsApp</a>.
+    </p>
+  </div>
+</section>
